@@ -1,6 +1,6 @@
 # Headless Blender 0.2.0
 
-[项目主页](https://bennix.github.io/headlessBlender/) · [macOS Apple Silicon 应用](https://github.com/bennix/headlessBlender/releases/download/v0.2.0/headless-blender-macos-arm64.tar.gz) · [911 模型和渲染图](https://github.com/bennix/headlessBlender/releases/download/v0.2.0/911-model-and-renders.zip) · [示例目录](examples/)
+[项目主页](https://bennix.github.io/headlessBlender/) · [macOS Apple Silicon 应用](https://github.com/bennix/headlessBlender/releases/download/v0.2.0/headless-blender-macos-arm64.dmg) · [911 模型和渲染图](https://github.com/bennix/headlessBlender/releases/download/v0.2.0/911-model-and-renders.zip) · [示例目录](examples/)
 
 用 AI 客户端通过 MCP 在本地创建三维网格、编辑节点、渲染图片和动画。引擎使用 Rust 编写，无需运行 GUI、Python 或 Blender。独立项目，与 Blender Foundation 无隶属关系。仅覆盖部分 Blender 功能，详见[兼容范围](#兼容范围)。
 
@@ -18,7 +18,7 @@ codex mcp add headless_blender -- "$PWD/target/release/headless-blender" --mcp
 codex mcp get headless_blender
 ```
 
-如果使用 macOS Apple Silicon 预编译包，解压后在包含程序的目录执行下面的命令。下载包未经过 Apple 公证，也可以使用上面的源码构建方式。
+Apple Silicon Mac 用户请下载[已签名并通过 Apple 公证的 DMG](https://github.com/bennix/headlessBlender/releases/download/v0.2.0/headless-blender-macos-arm64.dmg)。打开磁盘映像，把 headless-blender、examples 和 README.md 一起复制到本机的可写目录。推出磁盘映像，在终端进入复制后的目录，再执行下面的命令。请保留这个目录，Codex 会按绝对路径启动程序。 旧版 tar.gz 未公证。
 
 ```sh
 ./headless-blender --version
@@ -56,7 +56,7 @@ node examples/911.mjs output/911
 
 ## 安装与运行
 
-macOS Apple Silicon 压缩包解压后可直接运行 `./headless-blender --help`。以下命令从解压目录运行，使用新目录存放输出。
+将 DMG 中的文件复制到本机后可直接运行 `./headless-blender --help`。以下命令从复制后的目录运行，使用新目录存放输出。
 
 ```sh
 app="$PWD/headless-blender"
