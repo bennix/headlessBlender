@@ -49,7 +49,13 @@ codex mcp get headless_blender</pre>
 <div><div class="eyebrow">02 &nbsp; / &nbsp; PROMPTS</div><h2>直接对 Codex 说</h2><p>在同一个新对话里依次发送这三句话。等每一步完成再继续。Codex 会选择工具、填写参数并检查输出。</p>
 <img src="img/cube.webp" width="800" height="600" loading="lazy" alt="立方体示例的 MCP 实际渲染"></div>
 <div class="prompts"><article><div><strong>01 · 建模与渲染</strong><button data-copy="prompt0" class="copy">复制</button></div><p id="prompt0">用 headless_blender 做一个红色立方体，放在浅色地面上。从斜上方渲染一张 800 × 600 的 PNG，保存到当前项目的新目录，并展示给我。</p></article><article><div><strong>02 · 调整材质和镜头</strong><button data-copy="prompt1" class="copy">复制</button></div><p id="prompt1">保留这个立方体，把表面换成蓝色金属。把镜头移到另一侧，另存一张图，和上一张并排展示。</p></article><article><div><strong>03 · 导出并验证</strong><button data-copy="prompt2" class="copy">复制</button></div><p id="prompt2">把这个蓝色立方体导出为带材质的 .blend 和一个 OBJ。检查两个文件是否生成，再把完整路径发给我。</p></article>
-<a href="#examples">查看程序调用示例 ↓</a></div></section>
+<a href="#car-prompts">用红色和银灰色 911 练习连续对话 ↓</a></div></section>
+<section id="car-prompts" class="row">
+<div><div class="eyebrow">911 &nbsp; / &nbsp; STUDIO</div><h2>让 Codex 驱动 911</h2>
+<p>在 Codex 中打开最新版仓库，在同一对话里逐条发送。这个示例用 Node.js 20+ 运行仓库内的 MCP 客户端。请先完成上面的连接步骤。</p>
+<div class="proofs"><a href="img/911-red.webp"><img src="img/911-red.webp" alt="红色 · 前侧视角" loading="lazy" width="1440" height="810"><span>红色 · 前侧视角 ↗</span></a><a href="img/911-silver.webp"><img src="img/911-silver.webp" alt="银灰色 · 低机位" loading="lazy" width="1440" height="810"><span>银灰色 · 低机位 ↗</span></a></div></div>
+<div class="prompts"><article><div><strong>01 · 红色车漆 · 4K</strong><button data-copy="car0" class="copy">复制</button></div><p id="car0">用 headless_blender 和仓库里的 examples/911.mjs 创建一辆红色保时捷 911。保留金属轮毂和玻璃，用摄影棚模式渲染前侧视角，输出 3840 × 2160 PNG。保存到新目录并展示图片。</p></article><article><div><strong>02 · 银灰色 · 低机位</strong><button data-copy="car1" class="copy">复制</button></div><p id="car1">保持同一款车和轮毂，把车漆换成银灰色金属漆。降低镜头，从左前方再拍一张 4K 图，另存到新目录，和红色版本对比。</p></article><article><div><strong>03 · 导出并检查</strong><button data-copy="car2" class="copy">复制</button></div><p id="car2">把银灰色版本导出为带材质的 .blend 和 OBJ。如果已导出就复用文件。用 inspect_blend 核对对象和材质数量，确认 OBJ 包含顶点和面，给我文件路径。</p></article>
+<a href="https://github.com/bennix/headlessBlender/blob/main/README.md#911-mcp">查看 4K 复现命令 ↗</a></div></section>
 <section id="examples"><div class="eyebrow">03 &nbsp; / &nbsp; MCP EXAMPLES</div><h2>从命令到模型</h2>
 <p>在源码目录运行。示例客户端使用 Node.js 20+，无需安装 npm 依赖。每次运行请使用新的输出目录。</p>
 <div class="cards"></div>

@@ -5,6 +5,14 @@ import {createInterface} from 'node:readline'
 import {resolve} from 'node:path'
 import {mkdirSync} from 'node:fs'
 const out=resolve(process.argv[2]||'911');mkdirSync(out,{recursive:true})
+const paintName = process.env.PAINT || 'red'
+if (!['red', 'silver'].includes(paintName)) throw Error('PAINT must be red or silver')
+const width = Number(process.env.WIDTH || 1840)
+const height = Number(process.env.HEIGHT || Math.round(width * .6))
+const samples = Number(process.env.SS || (width * height * 4 <= 16777216 ? 2 : 1))
+if (![width, height, samples].every(n => Number.isSafeInteger(n) && n > 0) || width * height * samples ** 2 > 16777216) {
+  throw Error('Use positive integer WIDTH, HEIGHT and SS with WIDTH × HEIGHT × SS² ≤ 16,777,216')
+}
 const p=spawn(process.env.HB||'headless-blender',['--mcp'],{stdio:['pipe','pipe','inherit']})
 const lines=createInterface({input:p.stdout})[Symbol.asyncIterator]();let id=0
 async function rpc(method,params){p.stdin.write(JSON.stringify({jsonrpc:'2.0',method,id:++id,params})+'\n');const r=JSON.parse((await lines.next()).value);if(r.error)throw Error(JSON.stringify(r.error));return r.result}
@@ -22,7 +30,8 @@ function spline(data,x){
  return b.slice(1).map((v,k)=>{k++;return mix(v,c[k],t*t*(3-2*t))+t*(1-t)*h*((1-t)*(c[k]-a[k])/(c[0]-a[0])-t*(d[k]-b[k])/(d[0]-b[0]))})
 }
 const mat=(color,gloss=0,metal=0,smooth=true,emission=0)=>({color,gloss,metal,smooth,emission})
-const paint=mat([0.505,0.008,0.003],0.84,0.028),edge=mat([0.006,0.005,0.006],0.04),rubber=mat([0.012,0.013,0.016],0.07),tread=mat([0.018,0.019,0.021],0.035),black=mat([0.008,0.009,0.011],0.36),glass={...mat([0.009,0.021,0.032],0.76,0.09),transmission:.48},silver=mat([0.64,0.67,0.7],0.66,0.68),chrome=mat([0.88,0.9,0.93],0.96,0.94),dark=mat([0.095,0.107,0.116],0.4,0.6),amber=mat([0.94,0.182,0.003],0.64,0.09,true,0.28),red=mat([0.49,0.003,0.005],0.82,0.15,true,0.18),white=mat([0.71,0.78,0.82],0.72,0.42,true,0.15),gold=mat([0.88,0.48,0.09],0.4,0.52)
+const paint = paintName === 'silver' ? mat([.52,.56,.61],.72,.58) : mat([0.505,0.008,0.003],0.84,0.028)
+const edge=mat([0.006,0.005,0.006],0.04),rubber=mat([0.012,0.013,0.016],0.07),tread=mat([0.018,0.019,0.021],0.035),black=mat([0.008,0.009,0.011],0.36),glass={...mat([0.009,0.021,0.032],0.76,0.09),transmission:.48},silver=mat([0.64,0.67,0.7],0.66,0.68),chrome=mat([0.88,0.9,0.93],0.96,0.94),dark=mat([0.095,0.107,0.116],0.4,0.6),amber=mat([0.94,0.182,0.003],0.64,0.09,true,0.28),red=mat([0.49,0.003,0.005],0.82,0.15,true,0.18),white=mat([0.71,0.78,0.82],0.72,0.42,true,0.15),gold=mat([0.88,0.48,0.09],0.4,0.52)
 let part;const parts=new Map()
 function use(name,m){if(!parts.has(name))parts.set(name,{m,vertices:[],faces:[]});part=parts.get(name)}
 function grid(n,k,fn,wrap=false,loop=false){
@@ -395,8 +404,7 @@ try{
  const views={nose:[-.676,1.225,5.4,2.62,.517,-1.525],low:[-.585,1.415,7.47,5.14,.586],wheel:[-.25,1.357,4.2,1.97,.403,-1.1],front:[-.731,1.327,8.55,5.38,.605],rear:[.85,1.289,9,5.23,.642],side:[0,1.468,11,5.01,.644]}
  for(let key of (process.env.VIEWS||'front,nose,rear,side').split(',')){
  let [a,b,d,span,z,tx=0]=views[key]
- const width=+(process.env.WIDTH||1840),height=Math.round(width*.6)
- let camera={position:[tx+d*sin(a)*sin(b),-d*cos(a)*sin(b),z+d*cos(b)],rotation_euler:[b,0,a],horizontal_fov:2*Math.atan(span/(2*d)),width,height,samples_per_axis:+(process.env.SS||2),background:[.56,.603,.655],studio:{floor:-.0003,materials,occlusion_samples:+(process.env.AO||12)}}
+ let camera={position:[tx+d*sin(a)*sin(b),-d*cos(a)*sin(b),z+d*cos(b)],rotation_euler:[b,0,a],horizontal_fov:2*Math.atan(span/(2*d)),width,height,samples_per_axis:samples,background:[.56,.603,.655],studio:{floor:-.0003,materials,occlusion_samples:+(process.env.AO||12)}}
  console.log(await call('render_png_file',{path:resolve(out,key+'.png'),camera}))
  }
 }finally{p.stdin.end()}

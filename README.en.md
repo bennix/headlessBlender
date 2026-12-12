@@ -6,6 +6,8 @@
 
 This independent project is unaffiliated with the Blender Foundation. See [compatibility](#compatibility) for the supported subset of Blender features.
 
+[Try the red and silver 911 prompts](#911-mcp)
+
 ![911 modeled via MCP and rendered in Rust studio mode](docs/img/front.webp)
 
 ## Connect Codex
@@ -62,6 +64,32 @@ Send these prompts one at a time in a fresh conversation. Keep the same MCP sess
 Check Codex’s tool activity for `scene_command` and `render_png_file`. Ask to see the actual images and absolute paths. The in-memory scene lasts for one server process. After reconnecting, import saved geometry before continuing.
 
 **Another task to try** — Open this repository in Codex and ask it to “Read examples/chair.json. Call its tools in order in an empty headless_blender session, export the chair to a fresh project folder and verify that the .blend contains ten objects.”
+
+## 911 MCP
+
+**Direct the 911 shoot** · [Copy the prompts on the website](https://bennix.github.io/headlessBlender/en.html#car-prompts)
+
+Connect Codex, open the latest repository and send these prompts in one chat. This example uses Node.js 20+ to run the included MCP client.
+
+1. **Red paint · 4K** — Use headless_blender and examples/911.mjs to build a red Porsche 911. Keep the metal wheels and glass. Render the front three-quarter view in studio mode at 3840 × 2160. Save the PNG in a new folder and show it to me.
+
+2. **Silver · Low angle** — Keep the same car and wheels. Change the paint to metallic silver and lower the camera for a front-left view. Save a second 4K render in a new folder and compare it with the red version.
+
+3. **Export and verify** — Export the silver version as a .blend with materials and an OBJ. Reuse existing exports if available. Check the object and material counts with inspect_blend, verify that the OBJ contains vertices and faces, and give me the file paths.
+
+| Red · Front three-quarter | Silver · Low angle |
+| --- | --- |
+| ![Red · Front three-quarter](docs/img/911-red.webp) | ![Silver · Low angle](docs/img/911-silver.webp) |
+
+To reproduce the previews, run these commands from the repository root with the latest [911 client](examples/911.mjs) on main. The older script in the DMG lacks paint and height options. For the DMG executable, set HB to the absolute path of your local copy.
+
+```sh
+export HB="$PWD/target/release/headless-blender"
+WIDTH=3840 HEIGHT=2160 SS=1 AO=8 PAINT=red VIEWS=front PREVIEW=1 node examples/911.mjs output/red
+WIDTH=3840 HEIGHT=2160 SS=1 AO=8 PAINT=silver VIEWS=low node examples/911.mjs output/silver
+```
+
+The first render produces only the red preview. The second produces the silver preview, 911.blend and 911.obj. Each run rebuilds the same geometry via MCP. Use SS=1 at 4K to stay within the sample limit. Web images are reduced previews.
 
 ## Run an MCP client
 

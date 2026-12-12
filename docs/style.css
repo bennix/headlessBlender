@@ -45,3 +45,9 @@ h2{font-size:clamp(32px,3.4vw,50px);letter-spacing:-.05em;margin:14px 0}h3{font-
 :lang(en) .actions a{padding:13px 15px;gap:12px}
 @media(max-width:1040px){.tabs{gap:12px;padding:0 12px;font-size:13px}}
 @media(max-width:680px){.links{gap:12px}.git{font-size:0;gap:0}.tabs{font-size:12px;gap:9px}.tabs .copy{font-size:12px}.prompts article{padding:16px}#prompts img{width:100%}.facts div{text-align:center;font-size:11px}:lang(en) .actions a{font-size:13px;padding:12px;gap:8px}}
+#car-prompts{border-top:1px dashed var(--line)}
+.proofs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-right:6%}
+.proofs a{background:#fffef9;padding:7px;box-shadow:0 3px 0 #d2cabb,0 6px 15px #58412a0e;border:0}
+.proofs img{width:100%;height:auto;display:block}
+.proofs span{display:block;font:12px/1.5 var(--mono);padding:8px 2px 2px}
+@media(max-width:900px){.proofs{margin-right:0}}

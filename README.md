@@ -4,6 +4,8 @@
 
 **独立的 Rust 三维引擎，运行时无需安装或启动 Blender，也无需 Python、图形界面或 Blender 插件。** 你在 Codex 里描述需求，Codex 选择 MCP 工具并传入参数，本机程序完成建模、渲染和文件写入。程序也可以脱离 Codex 运行 JSON 任务。项目与 Blender Foundation 无隶属关系，功能和文件兼容性见[兼容范围](#兼容范围)。
 
+[用红色和银灰色 911 练习连续对话](#911-mcp)
+
 ![通过 MCP 构建的 911 模型](docs/img/front.webp)
 
 ## 连接 Codex
@@ -59,6 +61,32 @@ codex mcp get headless_blender
 **如何确认真的执行了？** 查看 Codex 的工具调用记录。创建和导出会用到 `scene_command`，图片写入用 `render_png_file`。让 Codex 展示实际图片和文件路径。如果连接已断开，先让它重新导入上次保存的模型。MCP 进程退出会清空内存中的场景。
 
 **试试另一个任务。** 在仓库目录里对 Codex 说“读取 examples/chair.json，在一个空的 headless_blender 会话里按顺序调用里面的工具，把椅子导出到当前项目的新目录，再检查 .blend 里是否有 10 个对象。”
+
+## 911 MCP
+
+**让 Codex 驱动 911** · [在官网复制提示词](https://bennix.github.io/headlessBlender/#car-prompts)
+
+在 Codex 中打开最新版仓库，在同一对话里逐条发送。这个示例用 Node.js 20+ 运行仓库内的 MCP 客户端。请先完成上面的连接步骤。
+
+1. **红色车漆 · 4K** — 用 headless_blender 和仓库里的 examples/911.mjs 创建一辆红色保时捷 911。保留金属轮毂和玻璃，用摄影棚模式渲染前侧视角，输出 3840 × 2160 PNG。保存到新目录并展示图片。
+
+2. **银灰色 · 低机位** — 保持同一款车和轮毂，把车漆换成银灰色金属漆。降低镜头，从左前方再拍一张 4K 图，另存到新目录，和红色版本对比。
+
+3. **导出并检查** — 把银灰色版本导出为带材质的 .blend 和 OBJ。如果已导出就复用文件。用 inspect_blend 核对对象和材质数量，确认 OBJ 包含顶点和面，给我文件路径。
+
+| 红色 · 前侧视角 | 银灰色 · 低机位 |
+| --- | --- |
+| ![红色 · 前侧视角](docs/img/911-red.webp) | ![银灰色 · 低机位](docs/img/911-silver.webp) |
+
+也可以从仓库根目录直接复现。使用 main 分支的最新 [911 客户端](examples/911.mjs)，旧版 DMG 内的脚本没有换色和独立高度参数。下方以源码构建的程序为例，使用 DMG 时请把 HB 换成复制后的程序绝对路径。
+
+```sh
+export HB="$PWD/target/release/headless-blender"
+WIDTH=3840 HEIGHT=2160 SS=1 AO=8 PAINT=red VIEWS=front PREVIEW=1 node examples/911.mjs output/red
+WIDTH=3840 HEIGHT=2160 SS=1 AO=8 PAINT=silver VIEWS=low node examples/911.mjs output/silver
+```
+
+第一条渲染命令只生成红色预览。第二条生成银色预览、911.blend 和 911.obj。每次运行会通过 MCP 重建同一套几何体。4K 使用 SS=1 以满足采样上限。网页图片为缩小的预览。
 
 ## 跑通真实 MCP 示例
 
