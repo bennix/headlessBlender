@@ -1,0 +1,11 @@
+[
+  {"name":"scene_command","arguments":{"command":{"op":"cube","name":"Box","size":2}}},
+  {"name":"render_png_file","arguments":{
+    "path":"cube.png",
+    "camera":{"width":800,"height":600,"position":[3,-5,3.2],"rotation_euler":[1.069,0,0.5404],"span":5,
+      "background":[0.8,0.77,0.69],"samples_per_axis":2,
+      "studio":{"floor":-1.001,"occlusion_samples":8,"materials":{"Box":{"color":[0.8,0.08,0.025],"gloss":0.25}}}}
+  }},
+  {"name":"scene_command","arguments":{"command":{"op":"export_blend","path":"cube.blend","compress":true,"materials":{"Box":{"color":[0.8,0.08,0.025],"gloss":0.25}}}}},
+  {"name":"scene_command","arguments":{"command":{"op":"export_obj_file","path":"cube.obj"}}}
+]

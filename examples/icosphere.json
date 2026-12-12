@@ -1,0 +1,2 @@
+[{"name":"node_tree","arguments":{"command":{"op":"put","name":"shape","tree":{"tree_type":"GeometryNodeTree","nodes":{"sphere":{"type":"GeometryNodeMeshIcoSphere","inputs":[1.15,3]}}}}}},{"name":"bake_mesh","arguments":{"tree":"shape","node":"sphere","object":"Gem"}},
+{"name":"scene_command","arguments":{"command":{"op":"export_blend","path":"icosphere.blend","compress":true}}}]

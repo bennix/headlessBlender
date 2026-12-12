@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "headless_blender": {
+      "command": "/absolute/path/to/headless-blender",
+      "args": ["--mcp"]
+    }
+  }
+}

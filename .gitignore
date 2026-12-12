@@ -1,0 +1,10 @@
+/target/
+/dist/
+/output/
+/.codex/
+/911/
+.DS_Store
+*.blend[0-9]
+node_modules/
+.env
+.env.*

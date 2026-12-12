@@ -1,0 +1,273 @@
+[
+  {
+    "name": "node_tree",
+    "arguments": {
+      "command": {
+        "op": "put",
+        "name": "shape",
+        "tree": {
+          "tree_type": "GeometryNodeTree",
+          "nodes": {
+            "sphere": {
+              "type": "GeometryNodeMeshIcoSphere",
+              "inputs": [
+                1.15,
+                2
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "bake_mesh",
+    "arguments": {
+      "tree": "shape",
+      "node": "sphere",
+      "object": "Gem"
+    }
+  },
+  {
+    "name": "node_tree",
+    "arguments": {
+      "command": {
+        "op": "put",
+        "name": "jade",
+        "tree": {
+          "tree_type": "ShaderNodeTree",
+          "nodes": {
+            "matte": {
+              "type": "ShaderNodeBsdfDiffuse",
+              "color": [
+                0.045,
+                0.68,
+                0.52,
+                1
+              ]
+            },
+            "out": {
+              "type": "ShaderNodeOutputMaterial",
+              "surface": {
+                "from": "matte"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "object_material",
+    "arguments": {
+      "object": "Gem",
+      "command": {
+        "op": "bind",
+        "tree": "jade",
+        "node": "out"
+      }
+    }
+  },
+  {
+    "name": "scene_command",
+    "arguments": {
+      "command": {
+        "op": "export_obj_file",
+        "path": "gem.obj"
+      }
+    }
+  },
+  {
+    "name": "render_png_file",
+    "arguments": {
+      "path": "gem.png",
+      "camera": {
+        "width": 640,
+        "height": 360,
+        "position": [
+          0,
+          0,
+          5
+        ],
+        "span": 5.2,
+        "background": [
+          0.008,
+          0.016,
+          0.04
+        ],
+        "suns": [
+          {
+            "direction": [
+              -1,
+              1,
+              1
+            ],
+            "irradiance": [
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "direction": [
+              1,
+              0,
+              -0.15
+            ],
+            "irradiance": [
+              2,
+              1,
+              0.6
+            ]
+          },
+          {
+            "direction": [
+              0,
+              -1,
+              0.4
+            ],
+            "irradiance": [
+              0.28,
+              0.38,
+              0.65
+            ]
+          }
+        ],
+        "samples_per_axis": 2
+      }
+    }
+  },
+  {
+    "name": "render_exr",
+    "arguments": {
+      "path": "gem.exr",
+      "camera": {
+        "width": 640,
+        "height": 360,
+        "position": [
+          0,
+          0,
+          5
+        ],
+        "span": 5.2,
+        "background": [
+          0.008,
+          0.016,
+          0.04
+        ],
+        "suns": [
+          {
+            "direction": [
+              -1,
+              1,
+              1
+            ],
+            "irradiance": [
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "direction": [
+              1,
+              0,
+              -0.15
+            ],
+            "irradiance": [
+              2,
+              1,
+              0.6
+            ]
+          },
+          {
+            "direction": [
+              0,
+              -1,
+              0.4
+            ],
+            "irradiance": [
+              0.28,
+              0.38,
+              0.65
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "render_mp4",
+    "arguments": {
+      "path": "gem.mp4",
+      "fps": 24,
+      "start": 1,
+      "end": 48,
+      "camera": {
+        "width": 640,
+        "height": 360,
+        "position": [
+          0,
+          0,
+          5
+        ],
+        "span": 5.2,
+        "background": [
+          0.008,
+          0.016,
+          0.04
+        ],
+        "suns": [
+          {
+            "direction": [
+              -1,
+              1,
+              1
+            ],
+            "irradiance": [
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "direction": [
+              1,
+              0,
+              -0.15
+            ],
+            "irradiance": [
+              2,
+              1,
+              0.6
+            ]
+          },
+          {
+            "direction": [
+              0,
+              -1,
+              0.4
+            ],
+            "irradiance": [
+              0.28,
+              0.38,
+              0.65
+            ]
+          }
+        ],
+        "animation": {
+          "span": [
+            {
+              "frame": 1,
+              "value": 7
+            },
+            {
+              "frame": 48,
+              "value": 4.9
+            }
+          ]
+        }
+      }
+    }
+  }
+]
