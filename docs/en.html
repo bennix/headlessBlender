@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headless Blender — Local 3D rendering with Codex and MCP</title>
+<meta name="description" content="Create meshes, edit nodes and render images or animations locally with Codex and MCP. No Blender or Python installation required.">
+<meta property="og:image" content="https://bennix.github.io/headlessBlender/img/front.webp">
+<link rel="alternate" hreflang="zh-CN" href="./">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<header class="wrap"><a class="logo" href="en.html"><img src="mark.svg" width="32" height="36" alt="">Headless Blender</a>
+<nav><a href="#start">Connect Codex</a><a href="#prompts">Prompts</a><a href="https://github.com/bennix/headlessBlender/blob/main/README.en.md">Docs ↗</a></nav>
+<div class="links"><a class="language" lang="zh-CN" href="./">中文</a><a class="git" href="https://github.com/bennix/headlessBlender"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.38c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.23v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z"/></svg>GitHub ↗</a></div></header>
+<main class="wrap">
+<section class="hero">
+<div><div class="eyebrow"><i></i> RUST &nbsp;/&nbsp; MCP SERVER &nbsp;·&nbsp; V0.2.0</div>
+<h1>Headless<br><em>Blender<span>.</span></em></h1>
+<p>Describe a scene to Codex. It uses MCP to model and render locally with a standalone Rust engine. No Blender or Python installation required.</p>
+<div class="actions"><a class="primary" href="#start">Connect Codex <b>↘</b></a><a class="secondary" href="https://github.com/bennix/headlessBlender/releases/download/v0.2.0/headless-blender-macos-arm64.dmg">Download DMG <b>↓</b></a></div>
+</div>
+<div class="stack">
+<figure aria-label="911 render gallery" tabindex="0">
+<img id="car" src="img/front.webp" width="1500" height="900" alt="Red 911, front view">
+<figcaption><div aria-live="polite"><small id="number">01 / 05</small> <strong>911 · 964</strong> <span id="view">Front</span></div><div class="arrows"><button id="prev" aria-label="Previous view">←</button><button id="next" aria-label="Next view">→</button></div></figcaption>
+</figure>
+</div>
+</section>
+<div class="facts">
+<div><strong>10</strong> MCP tools</div><div><strong>77</strong> Commands</div><div><strong>41</strong> Node types</div><div><strong>11</strong> Modifiers</div>
+</div>
+<section class="row" id="start">
+<div><div class="eyebrow">01 &nbsp; / &nbsp; CONNECT</div><h2>Connect Codex</h2>
+<p>On Apple Silicon, open the DMG, copy the program and examples to a permanent folder, then eject the disk image. Open a terminal in that folder and register the server.</p>
+<p>Start a new Codex session. In Settings, look for <code>headless_blender</code> under MCP servers. In the CLI, type <code>/mcp</code> to see the tools.</p>
+<a href="https://github.com/bennix/headlessBlender/blob/main/README.en.md">Setup guide ↗</a></div>
+<div class="terminal">
+<div class="tabs"><button aria-pressed="true" data-mode="mac">Mac DMG</button><button aria-pressed="false" data-mode="desktop">TOML</button><button aria-pressed="false" data-mode="codex">Source</button><button aria-pressed="false" data-mode="json">JSON</button><button class="copy" data-copy="install">Copy</button></div>
+<pre id="install">./headless-blender --version
+codex mcp add headless_blender -- "$PWD/headless-blender" --mcp
+codex mcp get headless_blender</pre>
+<p id="hint">Register once. For the Codex desktop app without the CLI, choose TOML.</p>
+</div></section>
+<section id="prompts" class="row">
+<div><div class="eyebrow">02 &nbsp; / &nbsp; PROMPTS</div><h2>Ask Codex</h2><p>Send these prompts one at a time in a new chat. Wait for each step to finish. Codex picks the tools, fills in the parameters and checks the output.</p>
+<img src="img/cube.webp" width="800" height="600" loading="lazy" alt="MCP render from the cube example"></div>
+<div class="prompts"><article><div><strong>01 · Model and render</strong><button data-copy="prompt0" class="copy">Copy</button></div><p id="prompt0">Use headless_blender to make a red cube on a light floor. Render an 800 × 600 PNG from above at an angle. Save it in a new folder in this project and show me the image.</p></article><article><div><strong>02 · Change the finish and view</strong><button data-copy="prompt1" class="copy">Copy</button></div><p id="prompt1">Keep the cube, change its finish to blue metal and move the camera to the other side. Save a second image and show both side by side.</p></article><article><div><strong>03 · Export and verify</strong><button data-copy="prompt2" class="copy">Copy</button></div><p id="prompt2">Export the blue cube as a .blend file with its material and as an OBJ. Verify both files and give me their absolute paths.</p></article>
+<a href="#examples">Explore client examples ↓</a></div></section>
+<section id="examples"><div class="eyebrow">03 &nbsp; / &nbsp; MCP EXAMPLES</div><h2>Run an example</h2>
+<p>Run these commands from the repository after building from source. The example client uses Node.js 20+ with no npm dependencies. Use a new output folder for each run.</p>
+<div class="cards"></div>
+<div class="row feature">
+<video src="img/gem.mp4" controls muted playsinline loop preload="metadata" aria-label="Gem animation using geometry nodes"></video>
+<div><div class="eyebrow">04 &nbsp; / &nbsp; ANIMATION</div><h2>Animate the camera</h2><p>Generate a mesh, assign a material and export OBJ, PNG, EXR and a 48-frame MP4. Video encoding requires FFmpeg with libx264.</p>
+<div class="run"><code id="movie">HB=./target/release/headless-blender node examples/mcp.mjs examples/gem.json output/gem</code><button class="copy" data-copy="movie">Copy</button></div></div>
+</div></section>
+<aside><h3>About the 911</h3><p>Inspired by the 964 coupe, this model uses 102 objects submitted over MCP and rendered in Rust studio mode. Download the model or run the script to recreate the views above.</p>
+<a href="https://github.com/bennix/headlessBlender/releases/download/v0.2.0/911-model-and-renders.zip">Model and renders ↓</a>　<a href="https://github.com/bennix/headlessBlender/blob/main/examples/911.mjs">MCP source ↗</a></aside>
+</main>
+<footer class="wrap"><strong>Headless Blender</strong><p>An independent project unaffiliated with the Blender Foundation. Blender file and feature support is partial. Cycles and EEVEE are not fully implemented.</p><a href="#">Back to top ↑</a></footer>
+</body></html>

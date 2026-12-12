@@ -33,3 +33,15 @@ h2{font-size:clamp(32px,3.4vw,50px);letter-spacing:-.05em;margin:14px 0}h3{font-
 @media(max-width:900px){.hero,.row{grid-template-columns:1fr;gap:48px;padding:56px 0}.hero{padding-bottom:70px}h1{font-size:clamp(74px,14vw,104px)}.hero p,.row p{width:100%;max-width:none}.stack{margin:0 2%}.facts div{flex-direction:column;gap:8px}.facts strong{font-size:36px}.cards{gap:12px}.cards h3{font-size:18px}.run{flex-wrap:wrap}.cards img{aspect-ratio:1.1}nav{gap:18px}.logo{font-size:18px}}
 @media(max-width:680px){header{height:68px}nav{display:none}.hero{padding-top:40px}h1{font-size:17.8vw}.hero p br{display:none}.actions a{padding:13px 16px;gap:12px}.arrows button{width:32px;height:32px}figcaption{font-size:12px;min-height:51px}small{font-size:11px;margin-right:6px}figcaption span{padding-left:3px}.facts{font-size:12px;padding:22px 0}.facts strong{font-size:30px}.cards{grid-template-columns:1fr;gap:24px}.cards img{aspect-ratio:1.32}footer{align-items:start;flex-direction:column}footer p{max-width:none}pre{font-size:12px;padding:0 16px}.eyebrow{font-size:11px}.git{font-size:14px}.logo{gap:6px}.logo img{width:25px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.swap{animation:none}}
+.links,.prompts article div{display:flex;align-items:center;gap:22px}
+.language{font-size:14px;border-bottom:1px solid}
+#prompts{border-top:1px solid var(--line)}
+#prompts img{display:block;width:min(85%,350px);height:auto;border:9px solid #fffef9;box-shadow:0 3px 9px #59422522;transform:rotate(-1deg)}
+.prompts article{background:#fffef9;border:1px solid var(--line);box-shadow:0 3px #dfd7c6;margin-bottom:18px;padding:20px 24px}
+.prompts article p{margin:10px 0 0;max-width:100%;line-height:1.6}
+.prompts .copy{color:#ac3117}
+.tabs{gap:16px}
+.tabs button{white-space:nowrap}
+:lang(en) .actions a{padding:13px 15px;gap:12px}
+@media(max-width:1040px){.tabs{gap:12px;padding:0 12px;font-size:13px}}
+@media(max-width:680px){.links{gap:12px}.git{font-size:0;gap:0}.tabs{font-size:12px;gap:9px}.tabs .copy{font-size:12px}.prompts article{padding:16px}#prompts img{width:100%}.facts div{text-align:center;font-size:11px}:lang(en) .actions a{font-size:13px;padding:12px;gap:8px}}

@@ -6,20 +6,22 @@
 <title>Headless Blender — 用 MCP 驱动 Rust 三维渲染</title>
 <meta name="description" content="通过 MCP 让 AI 在本地创建三维网格、编辑节点、渲染图片和动画。无需安装 Blender 或 Python。">
 <meta property="og:image" content="https://bennix.github.io/headlessBlender/img/front.webp">
+<link rel="alternate" hreflang="zh-CN" href="./">
+<link rel="alternate" hreflang="en" href="en.html">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
 <script defer src="site.js"></script>
 </head>
 <body>
 <header class="wrap"><a class="logo" href="./"><img src="mark.svg" width="32" height="36" alt="">Headless Blender</a>
-<nav><a href="#start">接入 MCP</a><a href="#examples">调用示例</a><a href="https://github.com/bennix/headlessBlender#readme">文档 ↗</a></nav>
-<a class="git" href="https://github.com/bennix/headlessBlender"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.38c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.23v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z"/></svg>GitHub ↗</a></header>
+<nav><a href="#start">连接 Codex</a><a href="#prompts">自然语言示例</a><a href="https://github.com/bennix/headlessBlender/blob/main/README.md">文档 ↗</a></nav>
+<div class="links"><a class="language" lang="en" href="en.html">English</a><a class="git" href="https://github.com/bennix/headlessBlender"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.38c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.23v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z"/></svg>GitHub ↗</a></div></header>
 <main class="wrap">
 <section class="hero">
 <div><div class="eyebrow"><i></i> RUST &nbsp;/&nbsp; MCP SERVER &nbsp;·&nbsp; V0.2.0</div>
 <h1>Headless<br><em>Blender<span>.</span></em></h1>
-<p>让 AI 在本地建模、编辑节点、渲染图像和动画。<br>通过 MCP 调用 Rust 引擎，无需 GUI、Python 或 Blender。</p>
-<div class="actions"><a class="primary" href="#start">开始使用 <b>↘</b></a><a class="secondary" href="https://github.com/bennix/headlessBlender/releases/download/v0.2.0/headless-blender-macos-arm64.dmg">下载 DMG <b>↓</b></a></div>
+<p>直接告诉 Codex 你想做什么，它会通过 MCP 在本地建模和渲染。独立 Rust 引擎，无需安装 Blender 或 Python。</p>
+<div class="actions"><a class="primary" href="#start">连接 Codex <b>↘</b></a><a class="secondary" href="https://github.com/bennix/headlessBlender/releases/download/v0.2.0/headless-blender-macos-arm64.dmg">下载 DMG <b>↓</b></a></div>
 </div>
 <div class="stack">
 <figure aria-label="911 多角度渲染图" tabindex="0">
@@ -32,24 +34,28 @@
 <div><strong>10</strong> MCP 工具</div><div><strong>77</strong> 场景命令</div><div><strong>41</strong> 节点类型</div><div><strong>11</strong> 修改器</div>
 </div>
 <section class="row" id="start">
-<div><div class="eyebrow">01 &nbsp; / &nbsp; QUICK START</div><h2>接入 MCP</h2>
-<p>Mac 用户可下载已通过 Apple 公证的 Apple Silicon 版 DMG。源码安装需先准备 Rust。注册后重新打开 Codex 会话，查看 <code>headless_blender</code> 工具。</p>
+<div><div class="eyebrow">01 &nbsp; / &nbsp; CONNECT</div><h2>连接 Codex</h2>
+<p>Apple Silicon Mac 用户打开 DMG，把程序和示例复制到本机的固定目录，推出磁盘映像。打开终端进入该目录，运行注册命令。</p>
+<p>打开新的 Codex 会话。在设置的 MCP 服务器列表中检查 <code>headless_blender</code> 是否已启用。CLI 用户可输入 <code>/mcp</code> 查看工具。</p>
 <a href="https://github.com/bennix/headlessBlender/blob/main/README.md">完整配置指南 ↗</a></div>
 <div class="terminal">
-<div class="tabs"><button aria-pressed="true" data-mode="codex">Codex</button><button aria-pressed="false" data-mode="json">通用 JSON</button><button class="copy" data-copy="install">复制</button></div>
-<pre id="install">git clone https://github.com/bennix/headlessBlender.git
-cd headlessBlender
-cargo build --release --locked
-codex mcp add headless_blender -- "$PWD/target/release/headless-blender" --mcp</pre>
-<p id="hint">适用于 macOS / Linux，需安装 Codex CLI。</p>
-</div>
-</section>
-<section id="examples"><div class="eyebrow">02 &nbsp; / &nbsp; MCP EXAMPLES</div><h2>从命令到模型</h2>
+<div class="tabs"><button aria-pressed="true" data-mode="mac">Mac DMG</button><button aria-pressed="false" data-mode="desktop">TOML</button><button aria-pressed="false" data-mode="codex">源码</button><button aria-pressed="false" data-mode="json">JSON</button><button class="copy" data-copy="install">复制</button></div>
+<pre id="install">./headless-blender --version
+codex mcp add headless_blender -- "$PWD/headless-blender" --mcp
+codex mcp get headless_blender</pre>
+<p id="hint">只需注册一次。没有 Codex CLI？切换到 TOML，直接配置桌面端。</p>
+</div></section>
+<section id="prompts" class="row">
+<div><div class="eyebrow">02 &nbsp; / &nbsp; PROMPTS</div><h2>直接对 Codex 说</h2><p>在同一个新对话里依次发送这三句话。等每一步完成再继续。Codex 会选择工具、填写参数并检查输出。</p>
+<img src="img/cube.webp" width="800" height="600" loading="lazy" alt="立方体示例的 MCP 实际渲染"></div>
+<div class="prompts"><article><div><strong>01 · 建模与渲染</strong><button data-copy="prompt0" class="copy">复制</button></div><p id="prompt0">用 headless_blender 做一个红色立方体，放在浅色地面上。从斜上方渲染一张 800 × 600 的 PNG，保存到当前项目的新目录，并展示给我。</p></article><article><div><strong>02 · 调整材质和镜头</strong><button data-copy="prompt1" class="copy">复制</button></div><p id="prompt1">保留这个立方体，把表面换成蓝色金属。把镜头移到另一侧，另存一张图，和上一张并排展示。</p></article><article><div><strong>03 · 导出并验证</strong><button data-copy="prompt2" class="copy">复制</button></div><p id="prompt2">把这个蓝色立方体导出为带材质的 .blend 和一个 OBJ。检查两个文件是否生成，再把完整路径发给我。</p></article>
+<a href="#examples">查看程序调用示例 ↓</a></div></section>
+<section id="examples"><div class="eyebrow">03 &nbsp; / &nbsp; MCP EXAMPLES</div><h2>从命令到模型</h2>
 <p>在源码目录运行。示例客户端使用 Node.js 20+，无需安装 npm 依赖。每次运行请使用新的输出目录。</p>
 <div class="cards"></div>
 <div class="row feature">
 <video src="img/gem.mp4" controls muted playsinline loop preload="metadata" aria-label="几何节点生成的宝石动画"></video>
-<div><div class="eyebrow">03 &nbsp; / &nbsp; ANIMATION</div><h2>用关键帧控制镜头</h2><p>生成几何体、绑定材质，输出 OBJ、PNG、EXR 和 48 帧 MP4。视频编码需安装带 libx264 的 FFmpeg。</p>
+<div><div class="eyebrow">04 &nbsp; / &nbsp; ANIMATION</div><h2>用关键帧控制镜头</h2><p>生成几何体、绑定材质，输出 OBJ、PNG、EXR 和 48 帧 MP4。视频编码需安装带 libx264 的 FFmpeg。</p>
 <div class="run"><code id="movie">HB=./target/release/headless-blender node examples/mcp.mjs examples/gem.json output/gem</code><button class="copy" data-copy="movie">复制</button></div></div>
 </div></section>
 <aside><h3>关于这辆 911</h3><p>以 964 代双门版为参考，通过 MCP 提交 102 个对象，在 Rust 摄影棚模式中渲染。下载模型或查看参数化建模脚本，复现上方视角。</p>

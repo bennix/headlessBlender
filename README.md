@@ -1,33 +1,64 @@
 # Headless Blender 0.2.0
 
-[项目主页](https://bennix.github.io/headlessBlender/) · [macOS Apple Silicon 应用](https://github.com/bennix/headlessBlender/releases/download/v0.2.0/headless-blender-macos-arm64.dmg) · [911 模型和渲染图](https://github.com/bennix/headlessBlender/releases/download/v0.2.0/911-model-and-renders.zip) · [示例目录](examples/)
+**简体中文** · [English](README.en.md) · [项目主页](https://bennix.github.io/headlessBlender/) · [用自然语言驱动](https://bennix.github.io/headlessBlender/#prompts) · [下载应用](https://github.com/bennix/headlessBlender/releases/download/v0.2.0/headless-blender-macos-arm64.dmg) · [911 模型及渲染图](https://github.com/bennix/headlessBlender/releases/download/v0.2.0/911-model-and-renders.zip)
 
-用 AI 客户端通过 MCP 在本地创建三维网格、编辑节点、渲染图片和动画。引擎使用 Rust 编写，无需运行 GUI、Python 或 Blender。独立项目，与 Blender Foundation 无隶属关系。仅覆盖部分 Blender 功能，详见[兼容范围](#兼容范围)。
+**独立的 Rust 三维引擎，运行时无需安装或启动 Blender，也无需 Python、图形界面或 Blender 插件。** 你在 Codex 里描述需求，Codex 选择 MCP 工具并传入参数，本机程序完成建模、渲染和文件写入。程序也可以脱离 Codex 运行 JSON 任务。项目与 Blender Foundation 无隶属关系，功能和文件兼容性见[兼容范围](#兼容范围)。
 
-![通过 MCP 构建的 911 模型，使用 Rust 摄影棚模式渲染](docs/img/front.webp)
+![通过 MCP 构建的 911 模型](docs/img/front.webp)
 
-## 快速接入 Codex
+## 连接 Codex
 
-macOS / Linux 系统需安装当前稳定版 Rust 和 Codex CLI。以下命令在本地编译，并注册一个 stdio MCP 服务。注册后请保留可执行文件，重新打开 Codex 会话，用 `/mcp` 检查工具。
+已经能在 Codex 中看到已启用的 `headless_blender`？直接跳到[用自然语言驱动](#用自然语言驱动)。每台电脑只需配置一次。
+
+### 1. 准备本机程序
+
+- **Apple Silicon Mac** — 下载[已签名、经 Apple 公证的 DMG](https://github.com/bennix/headlessBlender/releases/download/v0.2.0/headless-blender-macos-arm64.dmg)。把程序、examples 和 README.md 复制到固定的可写目录，推出磁盘映像，在终端进入复制后的目录。旧版 tar.gz 未公证。
+- **从源码编译** — 在 macOS 或 Linux 上安装稳定版 Rust，然后运行下面的命令。配置时使用生成的 `target/release/headless-blender` 绝对路径。不要在注册后移动或删除程序。
 
 ```sh
 git clone https://github.com/bennix/headlessBlender.git
 cd headlessBlender
 cargo build --release --locked
-codex mcp add headless_blender -- "$PWD/target/release/headless-blender" --mcp
+```
+
+### 2. 任选一种注册方式
+
+**Codex 桌面端** — 打开设置中的 MCP 服务器，添加本地 stdio 服务。名称填 `headless_blender`，命令填可执行文件的绝对路径，参数单独填 `--mcp`。也可将以下内容合并到 `~/.codex/config.toml`。替换示例路径。已有同名配置时修改原条目。
+
+```toml
+[mcp_servers.headless_blender]
+command = "/absolute/path/to/headless-blender"
+args = ["--mcp"]
+```
+
+**Codex CLI** — 如果使用 DMG，在复制后的目录中执行以下命令。源码用户将第一行中的 `$PWD/headless-blender` 换成 `$PWD/target/release/headless-blender`。
+
+```sh
+codex mcp add headless_blender -- "$PWD/headless-blender" --mcp
 codex mcp get headless_blender
 ```
 
-Apple Silicon Mac 用户请下载[已签名并通过 Apple 公证的 DMG](https://github.com/bennix/headlessBlender/releases/download/v0.2.0/headless-blender-macos-arm64.dmg)。打开磁盘映像，把 headless-blender、examples 和 README.md 一起复制到本机的可写目录。推出磁盘映像，在终端进入复制后的目录，再执行下面的命令。请保留这个目录，Codex 会按绝对路径启动程序。 旧版 tar.gz 未公证。
+### 3. 确认连接
 
-```sh
-./headless-blender --version
-codex mcp add headless_blender -- "$PWD/headless-blender" --mcp
-```
+重新打开 Codex 会话，在桌面端设置中确认服务已启用，或在 Codex CLI 中输入 `/mcp` 查看工具。Codex 会通过标准输入输出自动启动本机进程，无需手动运行服务或开放端口。
 
-试试以下提示词。
+若看不到工具，核对路径、可执行权限和 `--mcp` 参数，试运行 `"/absolute/path/to/headless-blender" --version`。更换程序后重新连接，必要时重启 Codex。
 
-> 用 headless_blender 的 scene_command 创建一个边长 2 的立方体 Box。用 render_png_file 从 [3,-5,3.2] 拍摄，rotation_euler 为 [1.069,0,0.5404]，span 为 5。在 camera.studio.materials 里为 Box 设置 color [0.8,0.08,0.025]，将 800 × 600 的 PNG 写入当前工作目录的新文件，并告诉我绝对路径。
+## 用自然语言驱动
+
+在新对话里逐条发送下面的提示词。每一步完成后再发下一条，保持同一个 MCP 会话。日常使用只需描述对象、希望的效果和输出位置，无需编写代码或安装 Node.js。
+
+1. 用 headless_blender 做一个红色立方体，放在浅色地面上。从斜上方渲染一张 800 × 600 的 PNG，保存到当前项目的新目录，并展示给我。
+
+2. 保留这个立方体，把表面换成蓝色金属。把镜头移到另一侧，另存一张图，和上一张并排展示。
+
+3. 把这个蓝色立方体导出为带材质的 .blend 和一个 OBJ。检查两个文件是否生成，再把完整路径发给我。
+
+![立方体示例的实际渲染](docs/img/cube.webp)
+
+**如何确认真的执行了？** 查看 Codex 的工具调用记录。创建和导出会用到 `scene_command`，图片写入用 `render_png_file`。让 Codex 展示实际图片和文件路径。如果连接已断开，先让它重新导入上次保存的模型。MCP 进程退出会清空内存中的场景。
+
+**试试另一个任务。** 在仓库目录里对 Codex 说“读取 examples/chair.json，在一个空的 headless_blender 会话里按顺序调用里面的工具，把椅子导出到当前项目的新目录，再检查 .blend 里是否有 10 个对象。”
 
 ## 跑通真实 MCP 示例
 
