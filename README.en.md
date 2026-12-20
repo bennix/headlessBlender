@@ -178,3 +178,5 @@ HB="$PWD/headless-blender" PREVIEW=1 WIDTH=1840 SS=2 AO=12 VIEWS=rear,side,wheel
 ```
 
 `camera.studio` uses CPU ray tracing with a procedural environment, one mirror bounce, thin-surface transmission and ambient occlusion. It overrides scene lighting, world and shader graphs. Key materials by object name. Color is linear RGB. Metal, gloss and transmission range from 0 to 1. Smooth enables angle-weighted vertex normals. Emission sets light intensity. The limit is 16,777,216 samples for width × height × samples_per_axis². Materials passed to export_blend become Principled materials. The studio environment and camera live in the render request, so Blender’s default view differs from the preview.
+
+[MITNC-1.0](LICENSE) · [Independent work by bennix only / 仅限 bennix 可独立授权的原创内容](LICENSING.md)

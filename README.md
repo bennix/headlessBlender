@@ -189,3 +189,5 @@ HB="$PWD/headless-blender" PREVIEW=1 WIDTH=1840 SS=2 AO=12 VIEWS=rear,side,wheel
 ```
 
 camera.studio 启用 CPU 光线追踪，替代场景光源、世界和材质节点。materials 以物件名为键，color 为线性 RGB，metal、gloss、transmission 在 0 到 1 之间，smooth 启用角度加权顶点法线，emission 为自发光强度。摄影棚模式使用程序化环境、一次镜面反射、薄片透射和环境遮蔽。width × height × samples_per_axis² 最多 16,777,216。传给 export_blend 的 materials 会转换成 Blender 5.1 的 Principled 材质。摄影棚环境和视角只存在于渲染请求，Blender 中打开的默认视图与成图不同。
+
+[MITNC-1.0](LICENSE) · [Independent work by bennix only / 仅限 bennix 可独立授权的原创内容](LICENSING.md)
